@@ -1,0 +1,33 @@
+nav {
+    background: linear-gradient(135deg, #14438f 0%, #2780c2 100%);
+    padding: 11px 0;
+}
+
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background-color: #ff4757;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-icon {
+    position: relative;
+    color: white;
+    font-size: 1.2rem;
+    margin-right: 20px;
+    transition: all 0.3s ease;
+}
+
+.action-icon:hover {
+    color: #ffeaa7;
+    transform: scale(1.1);
+}

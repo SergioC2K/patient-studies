@@ -1,1 +1,39 @@
-<p>navbar works!</p>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="logo-lumier-2.svg" alt="logo-lumier-2" width="45px">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">
+                <!-- Notificaciones -->
+                <li class="nav-item">
+                    <a class="nav-link action-icon" href="#">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </a>
+                </li>
+                <!-- Botón de Usuario con Dropdown -->
+                <li class="nav-item dropdown" ngbDropdown>
+                    <a class="nav-link action-icon dropdown-toggle d-flex align-items-center" ngbDropdownToggle
+                        id="userDropdown">
+                        <i class="bi bi-person-circle me-1"></i> {{username}}
+                    </a>
+                    <ul ngbDropdownMenu aria-labelledby="userDropdown" class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item">
+                                <i class="bi bi-edit"></i>
+                                Editar perfil</a></li>
+                        <li><a class="dropdown-item text-danger" (click)="logout()">
+                                <i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
