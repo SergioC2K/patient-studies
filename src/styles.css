@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #333;
+    --secondary-color: #666;
+    --success-color: #22c55e;
+    --warning-color: #f59e0b;
+    --light-gray: #f8f9fa;
+    --border-color: #e5e5e5;
+}
