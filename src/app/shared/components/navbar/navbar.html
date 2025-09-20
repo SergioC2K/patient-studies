@@ -26,11 +26,11 @@
                         <i class="bi bi-person-circle me-1"></i> {{username}}
                     </a>
                     <ul ngbDropdownMenu aria-labelledby="userDropdown" class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item">
+                        <li><a class="dropdown-item" (click)="editProfile()">
                                 <i class="bi bi-edit"></i>
                                 Editar perfil</a></li>
                         <li><a class="dropdown-item text-danger" (click)="logout()">
-                                <i class="bi bi-box-arrow-right"></i>Cerrar sesión</a>
+                                <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</a>
                         </li>
                     </ul>
                 </li>
