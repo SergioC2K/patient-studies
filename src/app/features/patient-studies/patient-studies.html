@@ -19,32 +19,30 @@
 
                     <div>
                         <div class="input-group">
-                            <input class="form-control" placeholder="Fecha Cita" name="dp" [(ngModel)]="selectedDate"
-                                ngbDatepicker #d="ngbDatepicker" />
+                            <input class="form-control" placeholder="Fecha Cita" name="dp" [formControl]="selectedDate"
+                                ngbDatepicker #d="ngbDatepicker" (dateSelect)="filterByDate($event)" />
                             <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d.toggle()"
                                 type="button"></button>
                         </div>
                     </div>
 
-                    <div class="d-inline-block" ngbDropdown #myDrop="ngbDropdown">
-                        <button type="button" class="btn btn-outline-dark me-2" id="dropdownManual" ngbDropdownAnchor
-                            (focus)="myDrop.open()">
-                            Estado
-                        </button>
-                        <div ngbDropdownMenu aria-labelledby="dropdownManual">
-                            <button ngbDropdownItem class="active">Todos</button>
-                            <button ngbDropdownItem>Entregado</button>
-                            <button ngbDropdownItem>En transcripcion</button>
-                            <button ngbDropdownItem>En validación</button>
-                            <button ngbDropdownItem>En Atencion</button>
-                            <button ngbDropdownItem>En Entrega resultado</button>
-                        </div>
+                    <div class="d-inline-block">
+                        <select class="form-control form-select" aria-label="Tipo de Identificación"
+                            (change)="filterByState($event)" [formControl]="selectedStatus" required>
+                            <option value="TODOS" selected>TODOS</option>
+                            @for (item of patienStatus; track $index) {
+                            <option [value]="item">{{item}}</option>
+                            }
+                        </select>
                     </div>
 
 
                     <div class="d-inline-block">
                         <button type="button" class="btn btn-primary me-2">
                             <i class="bi bi-search"></i> Consultar
+                        </button>
+                        <button type="button" class="btn btn-primary me-2" (click)="cleanForm()">
+                            <i class="bi bi-arrow-repeat"></i> Limpiar
                         </button>
                     </div>
 
@@ -55,7 +53,7 @@
     </div>
 
     <div>
-        <app-list></app-list>
+        <app-list [data]="data"></app-list>
     </div>
 
 </div>

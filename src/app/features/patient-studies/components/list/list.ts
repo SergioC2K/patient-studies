@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { PatientStudy, studies, studyStatus } from '../../../../shared';
 
@@ -9,7 +9,11 @@ import { PatientStudy, studies, studyStatus } from '../../../../shared';
   styleUrl: './list.css',
 })
 export class List {
+  @Input() public data: PatientStudy[] = [];
+
   public page: number = 1;
+  public pageSize = 4;
+
   public tableHeaders: string[] = [
     'ID',
     'Fecha Cita',
@@ -18,7 +22,6 @@ export class List {
     'Estado',
     'Acciones',
   ];
-  public data: PatientStudy[] = studies;
 
   public createPDf() {}
 
