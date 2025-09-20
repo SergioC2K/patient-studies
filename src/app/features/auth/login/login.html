@@ -18,8 +18,13 @@
             </div>
 
             <form>
+
                 <div class="mb-3">
-                    <input type="text" class="form-control" placeholder="Tipo de Identificación" required>
+                    <select class="form-control form-select" aria-label="Tipo de Identificación" required>
+                        @for (item of identificationTypes; track $index) {
+                        <option [value]="item.value">{{item.label}}</option>
+                        }
+                    </select>
                 </div>
 
                 <div class="mb-3">
@@ -35,7 +40,7 @@
                     <a href="#" style="float: right;">¿Olvidaste tu contraseña?</a>
                 </div>
 
-                <button type="submit" class="btn btn-login">Ingresar al Sistema</button>
+                <button type="submit" class="btn btn-login">Ingresar</button>
 
             </form>
         </div>
