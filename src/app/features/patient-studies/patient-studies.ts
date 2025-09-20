@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
+import { List } from './components/list';
 
 @Component({
   selector: 'app-patient-studies',
-  imports: [],
+  imports: [List],
   templateUrl: './patient-studies.html',
-  styleUrl: './patient-studies.css'
+  styleUrl: './patient-studies.css',
 })
-export class PatientStudies {
-
-}
+export class PatientStudies {}

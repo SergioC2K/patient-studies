@@ -10,5 +10,34 @@
     --success-color: #22c55e;
     --warning-color: #f59e0b;
     --light-gray: #f8f9fa;
-    --border-color: #e5e5e5;
+    --border-color: #e9ecef;
+}
+
+body {
+    background-color: rgba(232, 232, 232, 0.914);
+}
+
+.main-container {
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    background-color: white;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+    padding: 15px 20px;
+    border-radius: 12px 12px 0 0 !important;
 }

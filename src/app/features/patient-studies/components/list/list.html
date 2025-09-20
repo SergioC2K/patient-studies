@@ -1,1 +1,70 @@
-<p>list works!</p>
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span>CONSULTA HISTORIAL ESTUDIO - PACIENTE</span>
+                <button class="btn btn-sm btn-secondary">
+                    <i class="bi bi-share"></i> Compartir
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-container">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                @for (item of tableHeaders; track $index) {
+                                <th>{{item}}</th>
+                                }
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @for (item of data; track $index) {
+                            <tr>
+                                <td>{{$index}}</td>
+                                <td>{{item.fechaCita}}</td>
+                                <td>{{item.pacienteNombre}}</td>
+                                @for (exam of item.examenes; track $index) {
+                                <td>{{exam.nombre}}</td>
+                                }@empty {
+                                <td>Paciente sin examenes</td>
+                                }
+                                <td>
+                                    <span
+                                        class="status-badge {{showStatus(item.estadoExamenNombre)}}">{{item.estadoExamenNombre}}</span>
+                                </td>
+                                <td>
+                                    @if (item.linkImagen) {
+                                    <a [href]="item.linkImagen" target="_blank"
+                                        class="btn btn-sm action-btn btn-outline-primary">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                    }
+
+                                    @if (item.estadoExamenNombre === 'ENTREGADO') {
+                                    <button class="btn btn-sm action-btn btn-outline-success" (click)="createPDf()">
+                                        <i class="bi bi-printer"></i>
+                                    </button>
+                                    }
+
+                                </td>
+                            </tr>
+                            } @empty {
+                            <tr>
+                                <td> <i class="bi bi-info-circle"></i> No hay registros</td>
+                            </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="pagination-container">
+        <div class="pagination-info">
+            Mostrando 1 a 5 de {{data.length}} registros
+        </div>
+        <ngb-pagination [collectionSize]="70" [(page)]="page" aria-label="Default pagination" />
+    </div>
+</div>

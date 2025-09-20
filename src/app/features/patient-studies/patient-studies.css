@@ -1,0 +1,36 @@
+ .filter-section {
+     background-color: white;
+     padding: 20px;
+     border-radius: 12px;
+     margin-bottom: 25px;
+ }
+
+ .filter-title {
+     font-weight: 600;
+     margin-bottom: 15px;
+     color: #495057;
+     display: flex;
+     align-items: center;
+ }
+
+ .filter-title i {
+     margin-right: 10px;
+     color: var(--primary-color);
+ }
+
+ .btn-filter {
+     background-color: white;
+     border: 1px solid var(--border-color);
+     border-radius: 8px;
+     padding: 8px 15px;
+     margin: 5px;
+     transition: all 0.3s ease;
+     font-size: 0.9rem;
+ }
+
+ .btn-filter:hover,
+ .btn-filter.active {
+     background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+     color: white;
+     border-color: transparent;
+ }
