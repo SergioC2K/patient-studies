@@ -12,7 +12,7 @@ export class List {
   public page: number = 1;
   public tableHeaders: string[] = [
     'ID',
-    'Fecha cita',
+    'Fecha Cita',
     'Nombre',
     'Modalidad Examen',
     'Estado',

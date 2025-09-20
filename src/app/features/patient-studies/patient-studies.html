@@ -14,13 +14,41 @@
                 <div class="filter-title">
                     <i class="bi bi-funnel"></i>Filtrar por:
                 </div>
-                <div class="filter-buttons">
-                    <button class="btn-filter active">Todos</button>
-                    <button class="btn-filter">Entregado</button>
-                    <button class="btn-filter">En transcripcion</button>
-                    <button class="btn-filter">En validación</button>
-                    <button class="btn-filter">En Atencion</button>
-                    <button class="btn-filter">En Entrega resultado</button>
+
+                <div class="d-flex gap-2">
+
+                    <div>
+                        <div class="input-group">
+                            <input class="form-control" placeholder="Fecha Cita" name="dp" [(ngModel)]="selectedDate"
+                                ngbDatepicker #d="ngbDatepicker" />
+                            <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d.toggle()"
+                                type="button"></button>
+                        </div>
+                    </div>
+
+                    <div class="d-inline-block" ngbDropdown #myDrop="ngbDropdown">
+                        <button type="button" class="btn btn-outline-dark me-2" id="dropdownManual" ngbDropdownAnchor
+                            (focus)="myDrop.open()">
+                            Estado
+                        </button>
+                        <div ngbDropdownMenu aria-labelledby="dropdownManual">
+                            <button ngbDropdownItem class="active">Todos</button>
+                            <button ngbDropdownItem>Entregado</button>
+                            <button ngbDropdownItem>En transcripcion</button>
+                            <button ngbDropdownItem>En validación</button>
+                            <button ngbDropdownItem>En Atencion</button>
+                            <button ngbDropdownItem>En Entrega resultado</button>
+                        </div>
+                    </div>
+
+
+                    <div class="d-inline-block">
+                        <button type="button" class="btn btn-primary me-2">
+                            <i class="bi bi-search"></i> Consultar
+                        </button>
+                    </div>
+
+
                 </div>
             </div>
         </div>
