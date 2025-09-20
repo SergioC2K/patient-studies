@@ -8,7 +8,9 @@ import { NgbDropdownModule, NgbNavModule } from '@ng-bootstrap/ng-bootstrap';
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  username: string = 'Hector';
+  public username: string = 'Hector';
+  public isAutenticated: boolean = true;
+
   logout() {
     throw new Error('Method not implemented.');
   }

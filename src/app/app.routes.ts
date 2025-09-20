@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { Login, PatientStudies } from './features';
+import { Login, PatientStudies, Profile } from './features';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -13,6 +13,11 @@ export const routes: Routes = [
   {
     path: 'login',
     component: Login,
-    title: 'login',
+    title: 'Login',
+  },
+  {
+    path: 'profile',
+    component: Profile,
+    title: 'Perfil',
   },
 ];
